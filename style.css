@@ -48,7 +48,10 @@ h1 { margin: 12px 0 28px; font-size: clamp(56px, 16vw, 164px); line-height: 1; l
 .genres li:not(:last-child)::after { content: "×"; margin: 0 16px; color: var(--accent); }
 
 .about { display: grid; grid-template-columns: 1fr 2.3fr; gap: 24px; padding: 96px 0; }
-.about h2 { margin: 8px 0 0; color: var(--muted); font: 600 12px/1 "Inter", sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+.listen { padding-top: 64px; }
+.listen iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 22px; background: var(--panel); }
+.listen h2, .about h2 { margin: 8px 0 0; color: var(--muted); font: 600 12px/1 "Inter", sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+.listen h2 { margin-bottom: 20px; }
 .about p { margin: 0 0 24px; font: 700 clamp(21px, 3vw, 28px)/1.4 "Space Grotesk", sans-serif; }
 .about ul:empty { display: none; }
 .about ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
