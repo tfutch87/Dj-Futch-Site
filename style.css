@@ -49,6 +49,7 @@ h1 { margin: 12px 0 28px; font-size: clamp(56px, 16vw, 164px); line-height: 1; l
 
 .about { display: grid; grid-template-columns: 1fr 2.3fr; gap: 24px; padding: 96px 0; }
 .listen { padding-top: 64px; }
+.videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
 .listen iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 22px; background: var(--panel); }
 .listen h2, .about h2 { margin: 8px 0 0; color: var(--muted); font: 600 12px/1 "Inter", sans-serif; letter-spacing: .16em; text-transform: uppercase; }
 .listen h2 { margin-bottom: 20px; }

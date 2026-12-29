@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; form-action 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; form-action 'self'; script-src 'self' https://www.youtube.com; frame-src https://www.youtube-nocookie.com; base-uri 'none'">
   <title>DJ Futch</title>
   <meta name="description" content="Old school mashups. Classics flipped × new school. All DJs welcome, no gatekeeping.">
   <meta property="og:type" content="website">
@@ -14,6 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
   
+  <script type="module" src="listen.js"></script>
 </head>
 <body>
   <nav>
@@ -52,7 +53,7 @@
 
     <section id="listen" class="listen">
       <h2>Listen</h2>
-      <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLVyP_jbbYE9I" title="DJ Futch mashups on YouTube"
+      <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLVyP_jbbYE9I&amp;enablejsapi=1" id="playlist" title="DJ Futch mashups on YouTube"
         loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
     </section>
 
