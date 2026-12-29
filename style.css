@@ -87,3 +87,52 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .book { padding: 28px 20px; gap: 24px; }
 }
 @media (max-width: 420px) { form { grid-template-columns: minmax(0, 1fr); } }
+
+/* Hero buttons and the YouTube link under the videos. */
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ghost { border: 1px solid #4a4f5e; padding: 8px 21px; }
+.more { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
+.more a { text-decoration: none; }
+.more a:hover { color: var(--text); }
+
+/* ---------- Scroll motion ----------
+   motion.js adds .motion to <html> unless the visitor has asked for reduced
+   motion. Everything below that hides or moves content sits under .motion,
+   so the page reads normally without the script. */
+
+/* Progress line and current section in the nav (always on). */
+nav::after {
+  content: ""; position: absolute; left: 26px; right: 26px; bottom: -1px; height: 2px; border-radius: 2px;
+  background: var(--accent); transform: scaleX(var(--progress, 0)); transform-origin: left; pointer-events: none;
+}
+nav a[aria-current]:not(.pill) { color: var(--accent); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(var(--rise, 24px)); } to { opacity: 1; transform: none; } }
+
+/* Hero entrance: the name rises letter by letter, then the rest follows. */
+.motion h1:not(.split) { opacity: 0; }
+.motion h1 .ch { display: inline-block; white-space: pre; --rise: .3em; animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i) * 45ms); }
+.motion .kicker { animation: rise .6s ease both; }
+.motion .intro { animation: rise .7s ease .45s both; }
+.motion .photo { animation: rise .9s cubic-bezier(.2, .7, .2, 1) .35s both; }
+
+/* Hero on scroll: the photo drifts up and shrinks a little, the name sinks and fades. */
+.motion .photo { translate: 0 calc(var(--hero, 0) * -48px); scale: calc(1 - var(--hero, 0) * .05); }
+.motion h1 { translate: 0 calc(var(--hero, 0) * 36px); opacity: calc(1 - var(--hero, 0) * .7); }
+
+/* Genre strip: one line that slides sideways with the scroll. */
+html:not(.motion) .genres .clone { display: none; }
+.motion .genres.ticker { flex-wrap: nowrap; gap: 0; overflow: hidden; white-space: nowrap; }
+.motion .genres.ticker li { flex: none; translate: var(--tx, 0px) 0; }
+.motion .genres.ticker li::after { content: "×"; margin: 0 16px; color: var(--accent); }
+
+/* Sections fade up as they enter. */
+.motion .reveal { opacity: 0; translate: 0 28px; transition: opacity .7s ease, translate .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--d, 0) * 120ms); }
+.motion .reveal.in { opacity: 1; translate: 0 0; }
+
+/* About: words start dim and light up as you read down. */
+.motion .about p .w { color: #5d6272; transition: color .35s ease; }
+.motion .about p .w.lit { color: var(--text); }
+
+/* Booking block grows to full size as it arrives. */
+.motion .book { scale: calc(.9 + var(--b, 1) * .1); }
