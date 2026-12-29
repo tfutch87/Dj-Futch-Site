@@ -30,6 +30,7 @@ nav a { text-decoration: none; }
 .kicker, h1 { grid-column: 1 / -1; }
 .kicker { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
 .kicker a { text-decoration: none; }
+.kicker .links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 h1 { margin: 12px 0 28px; font-size: clamp(56px, 16vw, 164px); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
 .intro p { margin: 0 0 24px; font-size: 19px; }
 .photo { width: 100%; height: auto; border-radius: 22px; background: var(--panel); }
