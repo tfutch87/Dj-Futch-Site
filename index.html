@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'">
   <title>DJ Futch</title>
-  <meta name="description" content="DJ Futch: mashups and live sets.">
+  <meta name="description" content="Old school mashups. Classics flipped × new school. All DJs welcome, no gatekeeping.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="DJ Futch">
-  <meta property="og:description" content="DJ Futch: mashups and live sets.">
+  <meta property="og:description" content="Old school mashups. Classics flipped × new school. All DJs welcome, no gatekeeping.">
   <meta property="og:url" content="https://tfutch87.github.io/Dj-Futch-Site/">
+  <meta property="og:image" content="https://tfutch87.github.io/Dj-Futch-Site/futch-mixing.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="form.js"></script>
 </head>
@@ -23,16 +25,21 @@
   <main id="top">
     <header class="hero">
       <div class="kicker">
-        <span>Mashups · Live sets · [YOUR CITY]</span>
+        <span>Mashups · Live sets · Indianapolis, IN</span>
         <a href="https://www.instagram.com/dj_futch/" rel="noopener" target="_blank">Instagram · @dj_futch ↗</a>
       </div>
       <h1>DJ FUTCH</h1>
       <div class="intro">
-        <p>[YOUR TAGLINE: one line on your sound and who you play for]</p>
+        <p>Old school mashups. Classics flipped × new school. All DJs welcome, no gatekeeping.</p>
         <a class="pill solid" href="#book">Book me</a>
       </div>
-      <div class="photo placeholder">Photo of DJ Futch</div>
+      <img class="photo" src="futch-mixing.jpg" alt="DJ Futch">
     </header>
+
+    <div class="photos">
+      <img src="futch-portrait.jpg" alt="DJ Futch in a red cap" loading="lazy">
+      <img src="futch-setup.jpg" alt="DJ Futch's controller, laptop and headphones" loading="lazy">
+    </div>
 
     <ul class="genres">
       <li>Hip-Hop</li>
@@ -47,7 +54,7 @@
     <section id="about" class="about">
       <h2>About</h2>
       <div>
-        <p>[YOUR BIO: two or three sentences. Who you are, what you play, and what makes your mashups yours.]</p>
+        <p>I’m DJ Futch, new to this DJ journey, building my sound around old school classics and mashups that flip them into something new. New, seasoned, bedroom, club or mobile: let’s connect, share music and grow together.</p>
         <ul>
           <li>Events: [EVENT TYPES YOU PLAY]</li>
           <li>Area: [WHERE YOU TRAVEL]</li>
@@ -59,7 +66,7 @@
       <div>
         <h2>Book DJ Futch</h2>
         <p>Tell me the date and the kind of event. I reply within [YOUR REPLY TIME].</p>
-        <p><strong>Or email [YOUR CONTACT EMAIL]</strong></p>
+        <p><strong>Collabs, bookings and mashup requests: <a href="https://www.instagram.com/dj_futch/" rel="noopener" target="_blank">DM @dj_futch</a></strong></p>
       </div>
       <form id="booking" method="post">
         <label>Your name <input name="name" autocomplete="name" required maxlength="100"></label>
@@ -69,14 +76,14 @@
         <label class="wide">Anything else <textarea name="message" rows="4" maxlength="2000"></textarea></label>
         <input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button disabled>Send request →</button>
-        <p id="form-note" class="wide" role="status">The form is not switched on yet. Please email instead.</p>
+        <p id="form-note" class="wide" role="status">The form is not switched on yet. Please send a DM instead.</p>
       </form>
     </section>
   </main>
 
   <footer>
     <span>© DJ Futch</span>
-    <span>Rights or takedown requests: [YOUR CONTACT EMAIL]</span>
+    <span>Rights or takedown requests: <a href="https://www.instagram.com/dj_futch/" rel="noopener" target="_blank">DM @dj_futch</a></span>
   </footer>
 </body>
 </html>

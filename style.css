@@ -32,8 +32,13 @@ nav a { text-decoration: none; }
 .kicker a { text-decoration: none; }
 h1 { margin: 12px 0 28px; font-size: clamp(56px, 16vw, 164px); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
 .intro p { margin: 0 0 24px; font-size: 19px; }
-.photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px; background: var(--panel); }
+.photo { width: 100%; height: auto; border-radius: 22px; background: var(--panel); }
+.placeholder { aspect-ratio: 16 / 9; }
 .placeholder { display: grid; place-items: center; border: 1px dashed #3a3e4b; color: var(--muted); font-size: 14px; }
+
+/* Widths in the pictures' own proportions, so they line up without cropping. */
+.photos { display: grid; grid-template-columns: 1fr .801fr; gap: 16px; align-items: start; margin-top: 40px; }
+.photos img { width: 100%; height: auto; border-radius: 22px; background: var(--panel); }
 
 .genres {
   display: flex; flex-wrap: wrap; gap: 6px 0; margin: 72px 0 0; padding: 20px 0; list-style: none;
@@ -69,6 +74,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 @media (max-width: 720px) {
   .hero, .about, .book { grid-template-columns: minmax(0, 1fr); }
   .intro { margin-bottom: 32px; }
+  .photos { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
   .genres { margin-top: 48px; }
   .about { padding: 64px 0; }
   .book { padding: 28px 20px; gap: 24px; }
