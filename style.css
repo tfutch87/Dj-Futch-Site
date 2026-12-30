@@ -122,6 +122,8 @@ nav a[aria-current]:not(.pill) { color: var(--accent); }
 
 /* Genre strip: one line that slides sideways with the scroll. */
 html:not(.motion) .genres .clone { display: none; }
+/* The hidden copies still follow the last genre, so drop its separator. */
+html:not(.motion) .genres li:has(+ .clone)::after { content: none; }
 .motion .genres.ticker { flex-wrap: nowrap; gap: 0; overflow: hidden; white-space: nowrap; }
 .motion .genres.ticker li { flex: none; translate: var(--tx, 0px) 0; }
 .motion .genres.ticker li::after { content: "×"; margin: 0 16px; color: var(--accent); }
