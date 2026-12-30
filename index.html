@@ -25,8 +25,12 @@
     <a class="pill solid" href="#book">Book</a>
   </nav>
 
-  <main id="top">
-    <header class="hero">
+  <header class="hero" id="top">
+    <picture class="hero-media">
+      <source media="(max-width: 720px)" srcset="hero-square.jpg" width="1200" height="1200">
+      <img src="hero-wide.jpg" width="2048" height="1152" alt="DJ Futch mixing on a DJ controller" fetchpriority="high">
+    </picture>
+    <div class="hero-copy">
       <div class="kicker">
         <span>Mashups · Live sets · Indianapolis, IN</span>
         <span class="links">
@@ -35,15 +39,15 @@
         </span>
       </div>
       <h1>DJ FUTCH</h1>
-      <div class="intro">
-        <p>Old school mashups. Classics flipped × new school. All DJs welcome, no gatekeeping.</p>
-        <div class="actions">
-          <a class="pill solid" href="#listen">Listen</a>
-          <a class="pill ghost" href="#book">Book me</a>
-        </div>
+      <p class="tagline">Old school mashups. Classics flipped × new school. All DJs welcome, no gatekeeping.</p>
+      <div class="actions">
+        <a class="pill solid" href="#listen">Listen</a>
+        <a class="pill ghost" href="#book">Book me</a>
       </div>
-      <img class="photo" src="futch-mixing.jpg" alt="DJ Futch">
-    </header>
+    </div>
+  </header>
+
+  <main>
 
     <ul class="genres">
       <li>Hip-Hop</li>

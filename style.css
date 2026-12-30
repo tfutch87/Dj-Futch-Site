@@ -17,7 +17,7 @@ a { color: inherit; }
 main, footer { width: min(100% - 40px, 980px); margin: 0 auto; }
 
 nav {
-  position: sticky; top: 12px; z-index: 1; width: min(100% - 24px, 890px); margin: 12px auto 0;
+  position: sticky; top: 12px; z-index: 2; width: min(100% - 24px, 890px); margin: 12px auto 0;
   display: flex; align-items: center; gap: 20px; padding: 7px 8px 7px 20px;
   background: rgb(27 29 36 / 92%); border: 1px solid var(--line); border-radius: 999px;
 }
@@ -26,14 +26,23 @@ nav a { text-decoration: none; }
 .pill { display: inline-block; padding: 9px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; }
 .solid { background: var(--accent); color: var(--ink); }
 
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 0 40px; padding-top: 48px; }
-.kicker, h1 { grid-column: 1 / -1; }
-.kicker { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+/* Hero: a full-width photo with the text laid over its dark side.
+   The photo and the text share one grid cell. --nav is the space the nav takes,
+   so the photo can slide up underneath it. */
+.hero {
+  --nav: 71px;
+  position: relative; z-index: 0; isolation: isolate; display: grid; overflow: hidden;
+  margin-top: calc(var(--nav) * -1); min-height: clamp(520px, 56.25vw, 100svh); background: #000;
+}
+.hero-media { position: absolute; inset: 0; }
+.hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 20% center; }
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 26%; background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none; }
+.hero-copy { position: relative; z-index: 1; align-self: center; margin-left: 52%; padding: calc(var(--nav) + 28px) clamp(20px, 4vw, 64px) 56px 0; }
+.kicker { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: #a4a9b8; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
 .kicker a { text-decoration: none; }
 .kicker .links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-h1 { margin: 12px 0 28px; font-size: clamp(56px, 16vw, 164px); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
-.intro p { margin: 0 0 24px; font-size: 19px; }
-.photo { width: 100%; height: auto; border-radius: 22px; background: var(--panel); }
+h1 { margin: 12px 0 24px; font-size: clamp(56px, 9.2vw, 170px); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+.tagline { margin: 0 0 28px; max-width: 30em; font-size: clamp(17px, 1.5vw, 21px); }
 .placeholder { aspect-ratio: 16 / 9; }
 .placeholder { display: grid; place-items: center; border: 1px dashed #3a3e4b; color: var(--muted); font-size: 14px; }
 
@@ -79,8 +88,18 @@ button:disabled { opacity: .55; cursor: default; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 56px 0 40px; color: var(--muted); font-size: 13px; }
 
 @media (max-width: 720px) {
-  .hero, .about, .book, .book:has(form) { grid-template-columns: minmax(0, 1fr); }
-  .intro { margin-bottom: 32px; }
+  .about, .book, .book:has(form) { grid-template-columns: minmax(0, 1fr); }
+  /* Phones: the square photo sits at the bottom of the hero. Its black top runs
+     into the black above it, where the name and tagline go; the buttons sit on
+     the fade at the bottom. */
+  .hero { min-height: calc(100vw + 250px); }
+  .hero-media { inset: auto 0 0; }
+  .hero-media img { height: auto; aspect-ratio: 1 / 1; }
+  .hero::after { height: 22%; }
+  .hero-copy { align-self: stretch; display: flex; flex-direction: column; margin-left: 0; padding: calc(var(--nav) + 24px) 20px 24px; }
+  h1 { font-size: 17vw; margin-bottom: 14px; }
+  .tagline { margin-bottom: 20px; }
+  .hero .actions { margin-top: auto; }
   .photos { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
   .genres { margin-top: 48px; }
   .about { padding: 64px 0; }
@@ -90,7 +109,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 
 /* Hero buttons and the YouTube link under the videos. */
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.ghost { border: 1px solid #4a4f5e; padding: 8px 21px; }
+.ghost { border: 1px solid #5b6172; padding: 8px 21px; background: rgb(11 12 16 / 60%); }
 .more { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
 .more a { text-decoration: none; }
 .more a:hover { color: var(--text); }
@@ -113,12 +132,13 @@ nav a[aria-current]:not(.pill) { color: var(--accent); }
 .motion h1:not(.split) { opacity: 0; }
 .motion h1 .ch { display: inline-block; white-space: pre; --rise: .3em; animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i) * 45ms); }
 .motion .kicker { animation: rise .6s ease both; }
-.motion .intro { animation: rise .7s ease .45s both; }
-.motion .photo { animation: rise .9s cubic-bezier(.2, .7, .2, 1) .35s both; }
+.motion .tagline { animation: rise .7s ease .45s both; }
+.motion .hero .actions { animation: rise .7s ease .6s both; }
+.motion .hero-media { --rise: 0px; animation: rise 1.2s ease both; }
 
-/* Hero on scroll: the photo drifts up and shrinks a little, the name sinks and fades. */
-.motion .photo { translate: 0 calc(var(--hero, 0) * -48px); scale: calc(1 - var(--hero, 0) * .05); }
-.motion h1 { translate: 0 calc(var(--hero, 0) * 36px); opacity: calc(1 - var(--hero, 0) * .7); }
+/* Hero on scroll: the photo sinks and grows a little while the text lifts and fades. */
+.motion .hero-media img { translate: 0 calc(var(--hero, 0) * 70px); scale: calc(1 + var(--hero, 0) * .06); }
+.motion .hero-copy { translate: 0 calc(var(--hero, 0) * -40px); opacity: calc(1 - var(--hero, 0) * .9); }
 
 /* Genre strip: one line that slides sideways with the scroll. */
 html:not(.motion) .genres .clone { display: none; }
