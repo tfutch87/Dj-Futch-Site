@@ -3,7 +3,7 @@
 @font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("inter-600.woff2") format("woff2"); }
 
 :root {
-  --bg: #0b0c10; --panel: #1b1d24; --line: #262933;
+  --bg: #060608; --panel: #15161a; --line: #24262c; --blue: #4088ec;
   --text: #eeeff3; --muted: #8b90a0; --accent: #f5a623; --ink: #14151a;
   color-scheme: dark;
 }
@@ -40,7 +40,6 @@ nav a { text-decoration: none; }
 .hero-copy { position: relative; z-index: 1; align-self: center; margin-left: 52%; padding: calc(var(--nav) + 28px) clamp(20px, 4vw, 64px) 56px 0; }
 .kicker { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: #a4a9b8; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
 .kicker a { text-decoration: none; }
-.kicker .links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 h1 { margin: 12px 0 24px; font-size: clamp(56px, 9.2vw, 170px); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
 .tagline { margin: 0 0 28px; max-width: 30em; font-size: clamp(17px, 1.5vw, 21px); }
 .placeholder { aspect-ratio: 16 / 9; }
@@ -54,7 +53,7 @@ h1 { margin: 12px 0 24px; font-size: clamp(56px, 9.2vw, 170px); line-height: 1; 
   display: flex; flex-wrap: wrap; gap: 6px 0; margin: 72px 0 0; padding: 20px 0; list-style: none;
   border-block: 1px solid var(--line); color: var(--muted); font-size: clamp(19px, 3vw, 27px); font-weight: 700;
 }
-.genres li:not(:last-child)::after { content: "×"; margin: 0 16px; color: var(--accent); }
+.genres li:not(:last-child)::after { content: "×"; margin: 0 16px; color: var(--blue); }
 
 .about { display: grid; grid-template-columns: 1fr 2.3fr; gap: 24px; padding: 96px 0; }
 .listen { padding-top: 64px; }
@@ -68,9 +67,10 @@ h1 { margin: 12px 0 24px; font-size: clamp(56px, 9.2vw, 170px); line-height: 1; 
 .about li { padding: 6px 14px; border: 1px solid #3a3e4b; border-radius: 999px; font-size: 13px; }
 
 .book:has(form) { grid-template-columns: 1fr 1.2fr; }
-.book { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 44px; border-radius: 24px; background: var(--accent); color: var(--ink); }
+.book { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 44px; border-radius: 24px; background: var(--panel); color: var(--text); border: 1px solid var(--accent); }
 .book h2 { margin: 0 0 16px; font-size: clamp(40px, 6vw, 60px); line-height: 1; }
-.book :focus-visible { outline-color: var(--ink); }
+.book strong { display: block; font-weight: 600; }
+.book strong a { display: block; width: fit-content; margin: 14px 0 0; padding: 12px 26px; border-radius: 999px; background: var(--accent); color: var(--ink); text-decoration: none; }
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; align-content: start; }
 label { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 13px; font-weight: 600; }
 .wide { grid-column: 1 / -1; }
@@ -100,6 +100,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   h1 { font-size: 17vw; margin-bottom: 14px; }
   .tagline { margin-bottom: 20px; }
   .hero .actions { margin-top: auto; }
+  /* The links sit on the dark right side of the square photo. */
+  .hero .social { position: absolute; right: 16px; bottom: 38vw; margin: 0; }
+  .social small { display: none; }
   .photos { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
   .genres { margin-top: 48px; }
   .about { padding: 64px 0; }
@@ -122,9 +125,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 /* Progress line and current section in the nav (always on). */
 nav::after {
   content: ""; position: absolute; left: 26px; right: 26px; bottom: -1px; height: 2px; border-radius: 2px;
-  background: var(--accent); transform: scaleX(var(--progress, 0)); transform-origin: left; pointer-events: none;
+  background: var(--blue); transform: scaleX(var(--progress, 0)); transform-origin: left; pointer-events: none;
 }
-nav a[aria-current]:not(.pill) { color: var(--accent); }
+nav a[aria-current]:not(.pill) { color: #8ab8ff; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(var(--rise, 24px)); } to { opacity: 1; transform: none; } }
 
@@ -134,6 +137,7 @@ nav a[aria-current]:not(.pill) { color: var(--accent); }
 .motion .kicker { animation: rise .6s ease both; }
 .motion .tagline { animation: rise .7s ease .45s both; }
 .motion .hero .actions { animation: rise .7s ease .6s both; }
+.motion .hero .social { animation: rise .7s ease .75s both; }
 .motion .hero-media { --rise: 0px; animation: rise 1.2s ease both; }
 
 /* Hero on scroll: the photo sinks and grows a little while the text lifts and fades. */
@@ -146,7 +150,7 @@ html:not(.motion) .genres .clone { display: none; }
 html:not(.motion) .genres li:has(+ .clone)::after { content: none; }
 .motion .genres.ticker { flex-wrap: nowrap; gap: 0; overflow: hidden; white-space: nowrap; }
 .motion .genres.ticker li { flex: none; translate: var(--tx, 0px) 0; }
-.motion .genres.ticker li::after { content: "×"; margin: 0 16px; color: var(--accent); }
+.motion .genres.ticker li::after { content: "×"; margin: 0 16px; color: var(--blue); }
 
 /* Sections fade up as they enter. */
 .motion .reveal { opacity: 0; translate: 0 28px; transition: opacity .7s ease, translate .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--d, 0) * 120ms); }
@@ -158,3 +162,15 @@ html:not(.motion) .genres li:has(+ .clone)::after { content: none; }
 
 /* Booking block grows to full size as it arrives. */
 .motion .book { scale: calc(.9 + var(--b, 1) * .1); }
+
+/* Instagram and YouTube: stacked in the hero, and as icons in the nav on wider screens. */
+.social { display: flex; flex-direction: column; gap: 6px; margin: 28px 0 0; padding: 0; list-style: none; }
+.social a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; }
+.social svg { flex: none; box-sizing: content-box; width: 20px; height: 20px; padding: 10px; border: 1px solid #5b6172; border-radius: 50%; background: rgb(6 6 8 / 60%); }
+.social small { margin-left: 6px; color: #a4a9b8; font-size: 13px; font-weight: 400; }
+.social a:hover svg, nav .icon:hover { color: var(--accent); border-color: var(--accent); }
+nav .icon { display: none; }
+@media (min-width: 721px) {
+  nav .icon { display: grid; place-items: center; width: 36px; height: 36px; margin-inline: -6px; }
+  nav .icon svg { width: 20px; height: 20px; }
+}
